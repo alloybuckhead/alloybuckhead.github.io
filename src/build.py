@@ -63,9 +63,14 @@ def booking_embed(campaign, heading="Book your free first session + InBody scan"
 
 
 RELATED = [
-    (("glp", "body composition", "inbody", "protein", "weight loss", "fat"), "free-first-session-inbody-scan-buckhead"),
-    (("women", "menopause", "moms", "mother"), "personal-training-women-over-50-buckhead"),
-    (("senior", "older", "50", "60", "70", "longevity", "aging", "balance", "fall", "bone"), "strength-training-for-seniors-atlanta"),
+    (("glp", "weight loss", "lose weight", "losing fat"), "keep-muscle-while-losing-weight-glp1-buckhead"),
+    (("menopause",), "menopause-strength-training-buckhead"),
+    (("bone",), "bone-density-osteoporosis-strength-training-buckhead"),
+    (("balance", "fall", "steady"), "balance-fall-prevention-training-buckhead"),
+    (("pain", "injur", "knee", "shoulder", "soreness"), "training-around-pain-or-injury-buckhead"),
+    (("body composition", "inbody", "protein", "first session"), "free-first-session-inbody-scan-buckhead"),
+    (("women", "moms", "mother"), "personal-training-women-over-50-buckhead"),
+    (("senior", "older", "50", "60", "70", "longevity", "aging", "grip", "squat", "floor"), "strength-training-for-seniors-atlanta"),
 ]
 
 
@@ -126,8 +131,10 @@ def page(title, desc, path, body, jsonld=None, og_type="website"):
 {body}
 <footer><div class="wrap">
   <div>© {datetime.date.today().year} {e(S['name'])} · {e(S['street'])}, {e(S['city'])}, {e(S['region'])} {e(S['postal'])} · <a href="tel:{e(S['phone_e164'])}">{e(S['phone'])}</a></div>
-  <div class="foot-links"><b>Training in Buckhead</b>{''.join(f'<a href="/{e(x["slug"])}/">{e(x["title"])}</a>' for x in PAGES)}</div>
-  <div class="disc">Blog content is for general education and isn't medical advice. Talk with your doctor before starting a new exercise or nutrition program.</div>
+  <div class="foot-links"><b>Training</b>{''.join(f'<a href="/{e(x["slug"])}/">{e(x["nav"])}</a>' for x in PAGES if x.get("group")!="Programs")}</div>
+  <div class="foot-links"><b>Programs</b>{''.join(f'<a href="/{e(x["slug"])}/">{e(x["nav"])}</a>' for x in PAGES if x.get("group")=="Programs")}</div>
+  <div class="foot-links"><b>Areas we serve</b><span>{" · ".join(AREAS)}</span></div>
+  <div class="disc">Blog content is for general education and isn't medical advice. Talk with your doctor before starting a new exercise or nutrition program.<br><br>{e(S['name'])} is an independently owned and operated Alloy franchise.</div>
 </div></footer>
 <div class="sticky-cta">{ext(book('sticky-mobile'), 'Free Session')}<a class="btn ghost" href="sms:{e(S['phone_e164'])}">Text Us</a><a class="btn ghost" href="tel:{e(S['phone_e164'])}">Call</a></div>
 </body>
@@ -146,8 +153,21 @@ BUSINESS = {
     "description": S["description"], "url": BASE + "/", "telephone": S["phone_e164"],
     "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["city"],
                 "addressRegion": S["region"], "postalCode": S["postal"], "addressCountry": "US"},
-    "areaServed": "Buckhead, Atlanta, GA",
+    "areaServed": [a + ", GA" for a in ["Buckhead, Atlanta", "Brookhaven", "Sandy Springs", "Midtown, Atlanta", "Chastain Park, Atlanta", "Garden Hills, Atlanta", "Peachtree Hills, Atlanta", "Vinings"]],
 }
+
+
+AREAS = ["Buckhead", "Brookhaven", "Sandy Springs", "Midtown", "Chastain Park", "Garden Hills", "Peachtree Hills", "Vinings"]
+
+HOME_FAQ = [
+    {"q": "Who is Alloy Personal Training Buckhead for?", "a": "Adults of all fitness levels, especially ages 40 to 80, who want to get stronger, move better and stay independent. Many members are brand new to strength training or returning after a long break."},
+    {"q": "Is this a group fitness class?", "a": "No. You train in a small group with a certified coach, but you follow your own program, adjusted to your level, goals and any injuries."},
+    {"q": "What happens at the free first session?", "a": "Goal setting, a health and injury history, a short conversation about your eating habits, an InBody body composition scan with protein goals, a functional movement screen and a short sample workout. It's completely complimentary."},
+    {"q": "Can I walk in for an InBody scan?", "a": "No. InBody scans are included with a booked first session and aren't offered to walk-ins."},
+    {"q": "I have a bad knee, back or shoulder. Can I still train?", "a": "Yes, in most cases. Every exercise has easier and harder versions, and your coach follows any limits from your doctor or physical therapist."},
+    {"q": "How long are sessions and how often should I come?", "a": "Sessions are about 50 minutes. Most members train two to three times a week."},
+    {"q": "Where are you located?", "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead. We serve Buckhead, Brookhaven, Sandy Springs, Midtown and nearby neighborhoods."},
+]
 
 
 def home():
@@ -156,9 +176,9 @@ def home():
   <section class="hero" style="padding:0">
     <div class="hero-bars" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
-      <div class="eyebrow">Members-only small-group training · Buckhead, Atlanta</div>
-      <h1>Strength for <span>every</span> decade.</h1>
-      <p class="lede">Coach-led personal training sessions in Buckhead, about 50 minutes each and built around you — whether you're 25 or 75, brand new or getting back to it. Small groups. Real coaching. Results that last.</p>
+      <div class="eyebrow">Strength for every decade · Members-only small-group training</div>
+      <h1 style="max-width:15ch;font-size:clamp(40px,6.4vw,80px)">Personal training in <span>Buckhead</span> for adults 40 to 80.</h1>
+      <p class="lede">One certified coach. A small group. Your own program, about 50 minutes, built around your body, goals and history — whether you're brand new or getting back to it.</p>
       <div class="ctas">{ext(book('home-hero'), 'Book Your Free First Session')}<a class="btn ghost" href="/blog/">Read the Blog</a></div>
     </div>
   </section>
@@ -177,6 +197,10 @@ def home():
       <div class="card"><span class="num">02</span><h3>Customized</h3><p>Every workout is adjusted for your fitness level, history and goals — not a one-size class.</p></div>
       <div class="card"><span class="num">03</span><h3>Members only</h3><p>Membership is capped at 150, so the studio stays personal and coaching stays hands-on.</p></div>
     </div>
+  </div></section>
+  <section style="padding:56px 0 0"><div class="wrap">
+    <div class="kicker">Built for the body you have today</div>
+    <div class="pills">{''.join(f'<a class="pill" href="/{e(x["slug"])}/">{e(x["nav"])}</a>' for x in PAGES if x["slug"]!="free-first-session-inbody-scan-buckhead")}</div>
   </div></section>
   <section class="tour-sec"><div class="wrap tour-grid">
     {studio_video()}
@@ -209,6 +233,10 @@ def home():
     <div style="margin-top:32px"><a class="btn" href="/blog/" style="background:var(--char);color:var(--white)">See All Posts</a></div>
   </div></section>
   <section style="padding:0 0 72px"><div class="wrap">{guide_cta('home-guide')}</div></section>
+  <section class="faq-sec"><div class="wrap" style="max-width:820px">
+    <div class="sec-head"><div class="kicker">Questions</div><h2>Frequently asked questions</h2></div>
+    {''.join(f'<details class="faq"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in HOME_FAQ)}
+  </div></section>
   <section class="visit" id="visit"><div class="wrap inner">
     <div><div class="kicker">Visit the studio</div>
       <h2 class="display" style="font-size:clamp(32px,4.5vw,52px);font-weight:900;text-transform:uppercase">Your first session starts with a conversation.</h2>
@@ -220,7 +248,9 @@ def home():
     </div>
   </div></section>
 </main>"""
-    return page(f"{S['name']} | Small-Group Personal Training in Buckhead, Atlanta", S["description"], "/", body, BUSINESS)
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
+              "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in HOME_FAQ]}
+    return page(f"Personal Training in Buckhead for Adults 40 to 80 | {S['name']}", S["description"], "/", body, [BUSINESS, faq_ld])
 
 
 def blog_index():

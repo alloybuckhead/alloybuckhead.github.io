@@ -69,7 +69,8 @@
         "q": "Where are you located?",
         "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead."
       }
-    ]
+    ],
+    "group": "Training"
   },
   {
     "slug": "personal-training-women-over-50-buckhead",
@@ -121,7 +122,8 @@
         "q": "Where are you located?",
         "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead."
       }
-    ]
+    ],
+    "group": "Training"
   },
   {
     "slug": "strength-training-for-seniors-atlanta",
@@ -176,7 +178,8 @@
         "q": "Where are you located?",
         "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead."
       }
-    ]
+    ],
+    "group": "Training"
   },
   {
     "slug": "small-group-personal-training-buckhead",
@@ -222,6 +225,271 @@
       {
         "q": "How do I get started?",
         "a": "Book your complimentary first session. You'll set goals with a coach, get an InBody scan and a movement screen, and try a short sample workout."
+      },
+      {
+        "q": "Where are you located?",
+        "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead."
+      }
+    ],
+    "group": "Training"
+  },
+  {
+    "slug": "bone-density-osteoporosis-strength-training-buckhead",
+    "group": "Programs",
+    "nav": "Bone Density",
+    "title": "Strength Training for Bone Density in Buckhead",
+    "meta": "Coach-led strength training in Buckhead for adults concerned about bone density, osteopenia or osteoporosis. Safe, progressive and customized to you. Free first session with InBody scan.",
+    "eyebrow": "Bone density · Buckhead, Atlanta",
+    "headline": "Build stronger bones, safely.",
+    "lede": "Bones respond to the right kind of load. Our coaches build safe, progressive strength programs for adults who want to protect their bones for decades to come.",
+    "sections": [
+      {
+        "h": "Why strength training matters for your bones",
+        "p": [
+          "Bone is living tissue that adapts to the demands you place on it. Strength and weight-bearing exercise send a signal to maintain and build bone, while gentle activities like swimming or cycling put very little load on the skeleton.",
+          "Strength training also builds the muscle, balance and coordination that help prevent the falls that lead to fractures."
+        ]
+      },
+      {
+        "h": "How we train for bone health",
+        "ul": [
+          "Weight-bearing movements like squats, step-ups and carries",
+          "Progressive loading, increased gradually as you get stronger",
+          "Balance and stability work in every session",
+          "Careful exercise selection and modifications for osteopenia or osteoporosis",
+          "A coach watching your form on every rep"
+        ]
+      },
+      {
+        "h": "Working with your doctor",
+        "p": [
+          "If you've been diagnosed with low bone density, osteopenia or osteoporosis, talk with your doctor before starting a new program and share any guidance or limits they give you. Some movements, like heavy forward bending or twisting under load, may need to be modified, and your coach will follow your doctor's recommendations."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I strength train if I have osteoporosis?",
+        "a": "Many people with low bone density can strength train safely with the right guidance and modifications. Check with your doctor first, and your coach will build your program around their recommendations."
+      },
+      {
+        "q": "How often should I train for bone health?",
+        "a": "Two to three strength sessions a week, done consistently over months and years, is a great target for most people."
+      },
+      {
+        "q": "Do I need any experience?",
+        "a": "No. Every exercise starts at your current level and progresses gradually."
+      },
+      {
+        "q": "Where are you located?",
+        "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead."
+      }
+    ]
+  },
+  {
+    "slug": "menopause-strength-training-buckhead",
+    "group": "Programs",
+    "nav": "Menopause",
+    "title": "Strength Training Through Menopause in Buckhead",
+    "meta": "Coach-led small-group strength training in Buckhead for women in perimenopause, menopause and beyond. Protect muscle and bone, feel strong. Free first session with InBody scan.",
+    "eyebrow": "Menopause · Buckhead, Atlanta",
+    "headline": "Feel strong through menopause and beyond.",
+    "lede": "Hormonal changes can make muscle and bone harder to hold on to. Coach-led strength training is one of the most effective tools you have, and it's never too late to start.",
+    "sections": [
+      {
+        "h": "Why strength training matters now",
+        "p": [
+          "Around menopause, many women notice changes in muscle tone, body composition, energy and joint comfort. Bone density can also decline faster during this time.",
+          "Strength training helps you maintain muscle and bone, supports a healthy metabolism, and builds the confidence that comes from feeling capable in your body."
+        ]
+      },
+      {
+        "h": "What training looks like",
+        "ul": [
+          "Coach-led sessions, about 50 minutes, in a small group",
+          "Programs built around your goals, energy and any joint concerns",
+          "Progressive strength work for muscle and bone",
+          "Balance and mobility built into every session",
+          "An InBody scan in your first session to track body composition, not just weight"
+        ]
+      },
+      {
+        "h": "Starting from wherever you are",
+        "p": [
+          "Whether you've lifted for years or never picked up a dumbbell, your coach meets you where you are. Exercises are adjusted day to day, so you can push when you feel strong and ease off when you need to."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is it too late to start strength training after menopause?",
+        "a": "No. Muscles and bones respond to training at every age. Starting at the right level and progressing gradually is what matters."
+      },
+      {
+        "q": "Will lifting make me bulky?",
+        "a": "No. Strength training builds firm, functional muscle. Most women notice they look more toned and feel stronger."
+      },
+      {
+        "q": "What if I have joint pain?",
+        "a": "Tell your coach at your first session. Exercises can be modified so you can train comfortably around sore joints."
+      },
+      {
+        "q": "Where are you located?",
+        "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead."
+      }
+    ]
+  },
+  {
+    "slug": "keep-muscle-while-losing-weight-glp1-buckhead",
+    "group": "Programs",
+    "nav": "Weight Loss & GLP-1",
+    "title": "Keep Muscle While Losing Weight, Including on GLP-1s, in Buckhead",
+    "meta": "Losing weight or on a GLP-1 medication like Ozempic, Wegovy, Mounjaro or Zepbound? Coach-led strength training in Buckhead helps you keep muscle while you lose fat. Free InBody scan.",
+    "eyebrow": "Weight loss & GLP-1 · Buckhead, Atlanta",
+    "headline": "Lose the fat. Keep the muscle.",
+    "lede": "When you lose weight, especially quickly, some of it can come from muscle. Strength training and enough protein help make sure the weight you lose is mostly fat.",
+    "sections": [
+      {
+        "h": "Why muscle matters when you're losing weight",
+        "p": [
+          "Muscle keeps you strong, supports your metabolism, protects your joints and helps you stay independent as you age. Losing it along with fat can leave you weaker even as the scale goes down.",
+          "Whether you're losing weight with diet changes or with a GLP-1 medication, strength training gives your body a reason to hold on to muscle."
+        ]
+      },
+      {
+        "h": "How we help",
+        "ul": [
+          "An InBody body composition scan in your first session, so you can track muscle and fat, not just weight",
+          "Coach-led strength training two to three times a week",
+          "Protein goals from your InBody scan to support muscle",
+          "Progressive workouts adjusted to your energy level",
+          "Small groups for accountability and support"
+        ]
+      },
+      {
+        "h": "On a GLP-1 medication?",
+        "p": [
+          "Medications like semaglutide and tirzepatide can reduce appetite significantly, which makes it easier to under-eat protein. Pairing your medication with strength training and enough protein is one of the best ways to protect muscle. Follow your prescribing doctor's guidance, and let your coach know about any side effects that affect your energy."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can I strength train while taking a GLP-1?",
+        "a": "For most people, yes, and it's highly recommended to help preserve muscle. Check with your prescribing doctor and let your coach know how you're feeling."
+      },
+      {
+        "q": "How will I know if I'm losing fat or muscle?",
+        "a": "Your InBody scan measures body composition, so you can see changes in muscle and body fat over time instead of relying only on the scale."
+      },
+      {
+        "q": "Do you provide nutrition guidance?",
+        "a": "Your first session includes a conversation about your eating habits and protein goals from your InBody scan. For detailed medical nutrition advice, work with your doctor or a registered dietitian."
+      },
+      {
+        "q": "Where are you located?",
+        "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead."
+      }
+    ]
+  },
+  {
+    "slug": "training-around-pain-or-injury-buckhead",
+    "group": "Programs",
+    "nav": "Pain or Injury",
+    "title": "Personal Training Around Pain or Injury in Buckhead",
+    "meta": "Bad knee, sore back or past injury? Coach-led strength training in Buckhead adapted to your body, with every exercise modified as needed. Free first session with movement screen.",
+    "eyebrow": "Bad knee or back · Buckhead, Atlanta",
+    "headline": "Get stronger around old injuries.",
+    "lede": "A cranky knee, a sore back or an old shoulder injury doesn't have to keep you on the sidelines. Every exercise has easier and harder versions, and your coach finds what works for you.",
+    "sections": [
+      {
+        "h": "Training that respects your history",
+        "p": [
+          "Your first session includes a health and injury history and a functional movement screen, so your coach knows exactly what to work around before you lift anything.",
+          "Exercises are chosen and modified to fit your body. If something doesn't feel right, there's always another way to train that movement."
+        ]
+      },
+      {
+        "h": "What that looks like",
+        "ul": [
+          "Modified ranges of motion, like squatting to a higher box",
+          "Alternative exercises that train the same muscles without aggravating pain",
+          "Gradual progression so tissues have time to adapt",
+          "Strengthening the muscles that support sore joints",
+          "Following any limits from your doctor or physical therapist"
+        ]
+      },
+      {
+        "h": "After physical therapy",
+        "p": [
+          "Many people finish physical therapy and aren't sure what to do next. Coach-led strength training can help you keep building on that progress, safely and consistently. Bring any home exercises or guidance from your therapist to your first session."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is strength training safe with knee or back pain?",
+        "a": "For many people, the right kind of strength training helps. Your coach will modify exercises to stay comfortable. If you have a new injury or severe pain, see your doctor or physical therapist first."
+      },
+      {
+        "q": "What if an exercise hurts?",
+        "a": "Tell your coach right away. They'll adjust the range, load or exercise so you can keep training without pain."
+      },
+      {
+        "q": "Can I train after surgery?",
+        "a": "Once your surgeon or physical therapist clears you, yes. Share their guidance with your coach so your program follows it."
+      },
+      {
+        "q": "Where are you located?",
+        "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead."
+      }
+    ]
+  },
+  {
+    "slug": "balance-fall-prevention-training-buckhead",
+    "group": "Programs",
+    "nav": "Balance",
+    "title": "Balance and Fall Prevention Training in Buckhead",
+    "meta": "Coach-led balance, strength and stability training in Buckhead to help you stay steady on your feet and confident as you age. Free first session with movement screen.",
+    "eyebrow": "Balance & fall prevention · Buckhead, Atlanta",
+    "headline": "Stay steady on your feet.",
+    "lede": "Balance quietly declines with age, but it improves with practice. Coach-led strength and stability training helps you move with confidence on stairs, curbs and uneven ground.",
+    "sections": [
+      {
+        "h": "Strength and balance go together",
+        "p": [
+          "Strong legs, hips and core give you the power to catch yourself when you trip. Balance training teaches your body to react quickly and stay steady. Together, they help you feel confident in everyday life."
+        ]
+      },
+      {
+        "h": "How we train balance",
+        "ul": [
+          "Single-leg strength work like step-ups and split squats",
+          "Balance drills with support nearby, progressed gradually",
+          "Practicing getting up and down from the floor",
+          "Ankle, hip and core stability",
+          "A functional movement screen in your first session to find your starting point"
+        ]
+      },
+      {
+        "h": "Safe from the first session",
+        "p": [
+          "Every balance exercise starts with as much support as you need, like a hand on a rack or wall, and progresses only when you're ready. Your coach is right there the whole time."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "I've fallen before. Is this right for me?",
+        "a": "Many people start training after a fall or a near miss. Talk with your doctor about any underlying causes, and your coach will start you at a safe level."
+      },
+      {
+        "q": "How quickly does balance improve?",
+        "a": "Many people notice they feel steadier within a few weeks of consistent practice."
+      },
+      {
+        "q": "Do I need to be in shape?",
+        "a": "No. Every exercise is adjusted to your current fitness level."
       },
       {
         "q": "Where are you located?",
