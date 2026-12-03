@@ -14,5 +14,10 @@
   "guide_form_id": "Qqe8nSG4rDB4MmGZbAR0",
   "form_host": "https://alloy.training",
   "bundle_form_id": "",
-  "ga4_id": ""
+  "ga4_id": "",
+  "offer": {
+    "text": "December special: 50% off your membership for the month of December.",
+    "short": "50% off December membership",
+    "ends": "2026-12-31"
+  }
 }

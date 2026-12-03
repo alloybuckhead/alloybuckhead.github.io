@@ -93,6 +93,21 @@ def ga4():
             'if(/form-submit|formSubmit|appointment|booking/i.test(d))gtag("event","generate_lead",{method:"ghl_embed"});}catch(_){}});</script>')
 
 
+def offer_active():
+    o = S.get("offer")
+    return bool(o) and datetime.date.today().isoformat() <= o["ends"]
+
+
+def offer_bar():
+    if not offer_active():
+        return ""
+    o = S["offer"]
+    end = datetime.date.fromisoformat(o["ends"])
+    return (f'<div class="offerbar" data-ends="{e(o["ends"])}"><div class="wrap"><span>{e(o["text"])} '
+            f'Ends {end.strftime("%B")} {end.day}.</span>{ext(book("offer-bar"), "Claim It", "btn sm")}</div></div>'
+            '<script>(function(){var b=document.querySelector(".offerbar");if(b&&new Date()>new Date(b.dataset.ends+"T23:59:59-05:00"))b.remove();})();</script>')
+
+
 def ext(url, label, cls="btn"):
     return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener">{label}</a>'
 
@@ -123,7 +138,7 @@ def page(title, desc, path, body, jsonld=None, og_type="website"):
 {ga4()}
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span>{e(S['street'])} · Buckhead, Atlanta, GA</span><a href="tel:{e(S['phone_e164'])}">{e(S['phone'])}</a></div></div>
+{offer_bar()}<div class="topbar"><div class="wrap"><span>{e(S['street'])} · Buckhead, Atlanta, GA</span><a href="tel:{e(S['phone_e164'])}">{e(S['phone'])}</a></div></div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><span class="brand-mark">A</span><span class="brand-name">Alloy Personal Training<small>Buckhead</small></span></a>
   <nav class="links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/free-first-session-inbody-scan-buckhead/">Free Session + InBody</a><a href="/guide/">Free Guide</a><a href="/#visit">Visit</a>{ext(book('nav'), 'Free Session', 'btn sm')}</nav>
@@ -468,6 +483,7 @@ def main():
             f"- Phone / text: {S['phone']}",
             f"- Complimentary first session (by appointment): goal setting, health and injury history, a short eating-habits conversation, an InBody body composition scan with protein goals, a functional movement screen and a short sample workout. InBody scans are not offered to walk-ins: {BASE}/free-first-session-inbody-scan-buckhead/",
             f"- Book: {BASE}/book",
+            *([f"- Current offer: {S['offer']['text']} Ends {S['offer']['ends']}."] if offer_active() else []),
             "- Sessions: about 50 minutes, coach-led, small groups, customized to each member's fitness level",
             "- Members-only studio, capped at 150 members", "- Serves busy professionals, moms and active adults of all ages, especially 35-80", "",
             "## Key pages", f"- [Home]({BASE}/)"] + [f"- [{x['title']}]({BASE}/{x['slug']}/): {x['meta']}" for x in PAGES] + [

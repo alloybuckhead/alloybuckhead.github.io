@@ -173,3 +173,9 @@ article.post video.tour{margin:8px 0 24px}
 .faq-sec{padding:72px 0}
 .foot-links span{color:#A9A3A1;max-width:260px;line-height:1.6}
 footer .wrap{flex-wrap:wrap;gap:32px}
+
+/* limited-time offer bar */
+.offerbar{background:var(--char);color:var(--white);border-bottom:3px solid var(--yellow)}
+.offerbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;font:700 15px Inter}
+.offerbar .btn.sm{padding:8px 14px;font-size:12px;white-space:nowrap}
+@media (max-width:760px){.offerbar .wrap{font-size:13px;padding-left:14px;padding-right:14px}}
