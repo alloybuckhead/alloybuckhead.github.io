@@ -134,6 +134,7 @@ def page(title, desc, path, body, jsonld=None, og_type="website"):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="{e(S['name'])} Blog" href="/feed.xml">
 {ld}
 {ga4()}
 </head>
@@ -490,6 +491,15 @@ def main():
             f"- [Free Longevity Strength Guide]({BASE}/guide/)", f"- [Blog]({BASE}/blog/)", "", "## Recent blog posts"] + [
             f"- [{p['title']}]({BASE}/blog/{p['slug']}/): {excerpt(p)}" for p in POSTS[:20]]
     write("llms.txt", "\n".join(llms) + "\n")
+    from email.utils import format_datetime
+    def rfc(d): return format_datetime(datetime.datetime.combine(datetime.date.fromisoformat(d), datetime.time(5, 23), tzinfo=datetime.timezone(datetime.timedelta(hours=-5))))
+    items = "".join(
+        f"<item><title>{e(p['title'])}</title><link>{BASE}/blog/{p['slug']}/</link><guid isPermaLink=\"true\">{BASE}/blog/{p['slug']}/</guid>"
+        f"<pubDate>{rfc(p['date'])}</pubDate><category>{e(p['category'])}</category><description>{e(excerpt(p))}</description></item>"
+        for p in POSTS[:30])
+    write("feed.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+          f"<title>{e(S['name'])} Blog</title><link>{BASE}/blog/</link><description>{e(S['description'])}</description><language>en-us</language>"
+          f'<atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/>{items}</channel></rss>\n')
     write(".nojekyll", "")
     cname = os.path.join(ROOT, "CNAME")
     if S.get("custom_domain"): write("CNAME", S["custom_domain"] + "\n")
