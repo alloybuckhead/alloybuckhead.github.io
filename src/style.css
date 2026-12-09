@@ -201,3 +201,13 @@ footer .wrap{flex-wrap:wrap;gap:32px}
 .closing .btn{background:var(--char);color:var(--yellow)}
 .closing .btn.ghost{background:transparent;color:var(--char);border-color:var(--char)}
 .btn.ghost.dark{color:var(--char);border-color:var(--char)}
+.rating{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:600 14px Inter,sans-serif;color:inherit}
+.rating .stars{color:#F5B301;letter-spacing:1px}
+.topbar .rating{margin-right:auto}
+.topbar .wrap{flex-wrap:wrap;gap:4px 16px}
+.hero-rating{color:var(--white);margin-top:14px;font-size:15px}
+.addr .hero-rating{margin-bottom:20px}
+.closing-rating{color:var(--char);margin-bottom:14px;font-size:16px}
+.closing-rating .stars{color:var(--char)}
+.hours{display:flex;flex-direction:column;gap:2px;color:var(--muted);font-size:15px}
+.hours b{color:var(--white);display:inline-block;min-width:70px}

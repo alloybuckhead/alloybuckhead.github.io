@@ -108,6 +108,16 @@ def offer_bar():
             '<script>(function(){var b=document.querySelector(".offerbar");if(b&&new Date()>new Date(b.dataset.ends+"T23:59:59-05:00"))b.remove();})();</script>')
 
 
+def rating(cls="rating"):
+    r = S.get("rating")
+    if not r: return ""
+    return f'<a class="{cls}" href="{e(S["maps_url"])}" target="_blank" rel="noopener"><span class="stars">★★★★★</span> <b>{e(r["stars"])}</b> on Google · {r["count"]} reviews</a>'
+
+
+def hours_html():
+    return "".join(f"<span><b>{e(d)}</b> {e(h)}</span>" for d, h in S.get("hours", []))
+
+
 def ext(url, label, cls="btn"):
     return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener">{label}</a>'
 
@@ -139,7 +149,7 @@ def page(title, desc, path, body, jsonld=None, og_type="website"):
 {ga4()}
 </head>
 <body>
-{offer_bar()}<div class="topbar"><div class="wrap"><span>{e(S['street'])} · Buckhead, Atlanta, GA</span><a href="tel:{e(S['phone_e164'])}">{e(S['phone'])}</a></div></div>
+{offer_bar()}<div class="topbar"><div class="wrap">{rating("rating top")}<span>{e(S['street'])} · Buckhead, Atlanta, GA</span><a href="tel:{e(S['phone_e164'])}">{e(S['phone'])}</a></div></div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><span class="brand-mark">A</span><span class="brand-name">Alloy Personal Training<small>Buckhead</small></span></a>
   <nav class="links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/free-first-session-inbody-scan-buckhead/">Free Session + InBody</a><a href="/guide/">Free Guide</a><a href="/#visit">Visit</a>{ext(book('nav'), 'Free Session', 'btn sm')}</nav>
@@ -174,6 +184,9 @@ BUSINESS = {
     "description": S["description"], "url": BASE + "/", "telephone": S["phone_e164"],
     "address": {"@type": "PostalAddress", "streetAddress": S["street"], "addressLocality": S["city"],
                 "addressRegion": S["region"], "postalCode": S["postal"], "addressCountry": "US"},
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "06:00", "closes": "20:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:00", "closes": "12:00"}],
     "areaServed": [a + ", GA" for a in ["Buckhead, Atlanta", "Brookhaven", "Sandy Springs", "Midtown, Atlanta", "Chastain Park, Atlanta", "Garden Hills, Atlanta", "Peachtree Hills, Atlanta", "Vinings"]],
 }
 
@@ -188,6 +201,7 @@ HOME_FAQ = [
     {"q": "I have a bad knee, back or shoulder. Can I still train?", "a": "Yes, in most cases. Every exercise has easier and harder versions, and your coach follows any limits from your doctor or physical therapist."},
     {"q": "How long are sessions and how often should I come?", "a": "Sessions are about 50 minutes. Most members train two to three times a week."},
     {"q": "What happens after the free first session?", "a": "Your coach walks you through what they found and recommends the membership that fits your goals and schedule. There's no pressure and no commitment."},
+    {"q": "What are your hours?", "a": "Monday to Friday 6 AM to 8 PM, Saturday 7 AM to 12 PM. Closed Sunday. Sessions are by appointment."},
     {"q": "Where are you located?", "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead. We serve Buckhead, Brookhaven, Sandy Springs, Midtown and nearby neighborhoods."},
 ]
 
@@ -201,6 +215,7 @@ def home():
       <div class="eyebrow">Strength for every decade · Members-only small-group training</div>
       <h1 style="max-width:15ch;font-size:clamp(40px,6.4vw,80px)">Personal training in <span>Buckhead</span> for adults 40 to 80.</h1>
       <p class="lede">One certified coach. A small group. Your own program, about 50 minutes, built around your body, goals and history — whether you're brand new or getting back to it.</p>
+      {rating("rating hero-rating")}
       <ul class="hero-bullets"><li>One certified coach</li><li>Small group</li><li>Your own program</li></ul>
       <div class="ctas">{ext(book('home-hero'), 'Book Your Free First Session')}<a class="btn ghost" href="/blog/">Read the Blog</a></div>
     </div>
@@ -281,12 +296,15 @@ def home():
       <p style="color:var(--muted);margin-top:16px;font-size:17px">Stop by, meet the coaches and see if {e(S['name'])} is the right fit. Spots are limited — membership is capped at 150.</p></div>
     <div class="addr"><h3>{e(S['name'])}</h3>
       <p>{e(S['street'])}<br>{e(S['city'])}, {e(S['region'])} {e(S['postal'])}</p>
+      <p class="hours">{hours_html()}</p>
+      {rating("rating hero-rating")}
       <p style="font:800 22px Archivo,Inter,sans-serif;color:var(--yellow);margin-bottom:24px"><a href="tel:{e(S['phone_e164'])}" style="text-decoration:none">{e(S['phone'])}</a></p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">{ext(book('home-visit'), 'Book Online')}<a class="btn ghost" href="tel:{e(S['phone_e164'])}">Call to Book</a>{ext(S['maps_url'], 'Get Directions', 'btn ghost')}</div>
     </div>
   </div></section>
   <section class="closing"><div class="wrap">
     <h2>Your first session is free.</h2>
+    {rating("rating closing-rating")}
     <p>Private. No commitment. Goal setting, InBody scan, movement screen and a short sample workout.</p>
     <div class="ctas">{ext(book('home-closing'), 'Book My Free First Session')}<a class="btn ghost" href="tel:{e(S['phone_e164'])}">Call {e(S['phone'])}</a></div>
   </div></section>

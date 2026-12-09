@@ -10,7 +10,7 @@
   "region": "GA",
   "postal": "30305",
   "maps_url": "https://www.google.com/maps/search/?api=1&query=3330+Piedmont+Rd+NE+Suite+24+Atlanta+GA+30305",
-  "description": "Members-only small-group personal training in Buckhead, Atlanta. 50-minute coach-led sessions customized for every fitness level \u2014 strength for every decade.",
+  "description": "Members-only small-group personal training in Buckhead, Atlanta. 50-minute coach-led sessions customized for every fitness level — strength for every decade.",
   "guide_form_id": "Qqe8nSG4rDB4MmGZbAR0",
   "form_host": "https://alloy.training",
   "bundle_form_id": "",
@@ -19,5 +19,23 @@
     "text": "December special: 50% off your membership for the month of December.",
     "short": "50% off December membership",
     "ends": "2026-12-31"
-  }
+  },
+  "rating": {
+    "stars": "4.9",
+    "count": 62
+  },
+  "hours": [
+    [
+      "Mon–Fri",
+      "6 AM–8 PM"
+    ],
+    [
+      "Sat",
+      "7 AM–12 PM"
+    ],
+    [
+      "Sun",
+      "Closed"
+    ]
+  ]
 }
