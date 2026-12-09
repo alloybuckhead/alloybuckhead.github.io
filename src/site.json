@@ -37,5 +37,27 @@
       "Sun",
       "Closed"
     ]
+  ],
+  "reviews": [
+    {
+      "name": "Jessica",
+      "text": "I knew that in my 40s I needed to focus on strength training, but it was very intimidating until I found Alloy. Alloy makes it so approachable and attainable. I love the flexibility and the community."
+    },
+    {
+      "name": "Danielle H.",
+      "text": "I joined Alloy in May and it's the only exercise that I've ever stuck with and actually LIKED! The workouts are difficult, but all the trainers are great about modifying exercises so you can steadily improve."
+    },
+    {
+      "name": "Agata B.",
+      "text": "Been going here for almost two years and can't recommend highly enough! Really appreciate the small group setup and range of exercises. Trainers are awesome, and find ways to customize workouts as needed."
+    },
+    {
+      "name": "Rachel M.",
+      "text": "Amazing experience. I love Alloy so much. I feel better in my skin and I have more confidence. I've really gained some great education on working out too."
+    },
+    {
+      "name": "Member",
+      "text": "I like and appreciate my personal trainer, the program is well presented, the equipment is top notch, exercises make sense, I feel seen and heard, and I trust the advice and training they offer."
+    }
   ]
 }

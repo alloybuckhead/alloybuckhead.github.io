@@ -118,6 +118,17 @@ def hours_html():
     return "".join(f"<span><b>{e(d)}</b> {e(h)}</span>" for d, h in S.get("hours", []))
 
 
+def reviews_section(campaign, n=3):
+    rv = S.get("reviews", [])[:n]
+    if not rv: return ""
+    cards = "".join(f'<figure class="review"><div class="stars">★★★★★</div><blockquote>“{e(r["text"])}”</blockquote><figcaption>{e(r["name"])} · Google review</figcaption></figure>' for r in rv)
+    return f"""<section class="reviews-sec"><div class="wrap">
+    <div class="sec-head"><div class="kicker">What members say</div><h2>Rated {e(S['rating']['stars'])} by {S['rating']['count']} Google reviewers.</h2></div>
+    <div class="reviews">{cards}</div>
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">{ext(book(campaign), 'Book Your Free First Session')}{ext(S['maps_url'], 'Read all Google reviews', 'btn ghost dark')}</div>
+  </div></section>"""
+
+
 def ext(url, label, cls="btn"):
     return f'<a class="{cls}" href="{e(url)}" target="_blank" rel="noopener">{label}</a>'
 
@@ -248,6 +259,7 @@ def home():
       <p style="color:var(--muted);margin:16px 0 28px;font-size:17px">Real members, real coaching, every fitness level. Your first session, with an InBody scan and movement screen, is completely complimentary.</p>
       {ext(book('home-video'), 'Book Your Free First Session')}</div>
   </div></section>
+  {reviews_section('home-reviews', 5)}
   <section class="who"><div class="wrap">
     <div class="sec-head"><div class="kicker">Who we train</div><h2>Built for real schedules and real lives.</h2></div>
     <div class="grid3">
@@ -372,6 +384,7 @@ def landing(pg):
       <div class="eyebrow">{e(pg['eyebrow'])}</div>
       <h1 style="max-width:16ch">{e(pg['headline'])}</h1>
       <p class="lede">{e(pg['lede'])}</p>
+      {rating("rating hero-rating")}
       <div class="ctas">{ext(book('page-' + pg['slug']), 'Book Your Free First Session')}<a class="btn ghost" href="sms:{e(S['phone_e164'])}">Text Us</a></div>
     </div>
   </section>
@@ -384,6 +397,7 @@ def landing(pg):
     {faq}
     {booking_embed('page-' + pg['slug'])}
   </article>
+  {reviews_section('page-reviews-' + pg['slug'], 3)}
   <section class="who" style="padding:64px 0"><div class="wrap">
     <div class="sec-head"><div class="kicker">From the blog</div><h2>Tips from our coaches.</h2></div>
     <div class="posts">{latest}</div>
