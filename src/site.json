@@ -40,6 +40,10 @@
   ],
   "reviews": [
     {
+      "name": "Member, age 83",
+      "text": "I like and appreciate my personal trainer, the program is well presented, the equipment is top notch, exercises make sense, I feel seen and heard, and I trust the advice and training they offer."
+    },
+    {
       "name": "Jessica",
       "text": "I knew that in my 40s I needed to focus on strength training, but it was very intimidating until I found Alloy. Alloy makes it so approachable and attainable. I love the flexibility and the community."
     },
@@ -54,10 +58,6 @@
     {
       "name": "Rachel M.",
       "text": "Amazing experience. I love Alloy so much. I feel better in my skin and I have more confidence. I've really gained some great education on working out too."
-    },
-    {
-      "name": "Member",
-      "text": "I like and appreciate my personal trainer, the program is well presented, the equipment is top notch, exercises make sense, I feel seen and heard, and I trust the advice and training they offer."
     }
   ]
 }
