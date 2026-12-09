@@ -149,7 +149,7 @@ def page(title, desc, path, body, jsonld=None, og_type="website"):
   <div>© {datetime.date.today().year} {e(S['name'])} · {e(S['street'])}, {e(S['city'])}, {e(S['region'])} {e(S['postal'])} · <a href="tel:{e(S['phone_e164'])}">{e(S['phone'])}</a></div>
   <div class="foot-links"><b>Training</b>{''.join(f'<a href="/{e(x["slug"])}/">{e(x["nav"])}</a>' for x in PAGES if x.get("group")!="Programs")}</div>
   <div class="foot-links"><b>Programs</b>{''.join(f'<a href="/{e(x["slug"])}/">{e(x["nav"])}</a>' for x in PAGES if x.get("group")=="Programs")}</div>
-  <div class="foot-links"><b>Areas we serve</b><span>{" · ".join(AREAS)}</span></div>
+  <div class="foot-links"><b>Areas we serve</b><span>{" · ".join(AREAS)}</span><a href="/areas-we-serve/">All areas we serve</a><a href="/privacy/">Privacy policy</a></div>
   <div class="disc">Blog content is for general education and isn't medical advice. Talk with your doctor before starting a new exercise or nutrition program.<br><br>{e(S['name'])} is an independently owned and operated Alloy franchise.</div>
 </div></footer>
 <div class="sticky-cta">{ext(book('sticky-mobile'), 'Free Session')}<a class="btn ghost" href="sms:{e(S['phone_e164'])}">Text Us</a><a class="btn ghost" href="tel:{e(S['phone_e164'])}">Call</a></div>
@@ -158,9 +158,14 @@ def page(title, desc, path, body, jsonld=None, og_type="website"):
 """
 
 
+def read_min(p):
+    words = sum(len((b.get("p") or b.get("h") or " ".join(b.get("ul", []))).split()) for b in p["body"])
+    return max(2, round(words / 220))
+
+
 def card(p):
     return f"""<a class="post-card" data-cat="{e(p['category'])}" href="/blog/{e(p['slug'])}/"><div class="bar"></div><div class="body">
-    <span class="tag">{e(p['category'])} · {fmt(p['date'])}</span>
+    <span class="tag">{e(p['category'])} · {read_min(p)} min read · {fmt(p['date'])}</span>
     <h3>{e(p['title'])}</h3><p>{e(excerpt(p))}</p><span class="more">Read post →</span></div></a>"""
 
 
@@ -182,6 +187,7 @@ HOME_FAQ = [
     {"q": "Can I walk in for an InBody scan?", "a": "No. InBody scans are included with a booked first session and aren't offered to walk-ins."},
     {"q": "I have a bad knee, back or shoulder. Can I still train?", "a": "Yes, in most cases. Every exercise has easier and harder versions, and your coach follows any limits from your doctor or physical therapist."},
     {"q": "How long are sessions and how often should I come?", "a": "Sessions are about 50 minutes. Most members train two to three times a week."},
+    {"q": "What happens after the free first session?", "a": "Your coach walks you through what they found and recommends the membership that fits your goals and schedule. There's no pressure and no commitment."},
     {"q": "Where are you located?", "a": "3330 Piedmont Road, Suite 24, Atlanta, GA 30305, in Buckhead. We serve Buckhead, Brookhaven, Sandy Springs, Midtown and nearby neighborhoods."},
 ]
 
@@ -195,6 +201,7 @@ def home():
       <div class="eyebrow">Strength for every decade · Members-only small-group training</div>
       <h1 style="max-width:15ch;font-size:clamp(40px,6.4vw,80px)">Personal training in <span>Buckhead</span> for adults 40 to 80.</h1>
       <p class="lede">One certified coach. A small group. Your own program, about 50 minutes, built around your body, goals and history — whether you're brand new or getting back to it.</p>
+      <ul class="hero-bullets"><li>One certified coach</li><li>Small group</li><li>Your own program</li></ul>
       <div class="ctas">{ext(book('home-hero'), 'Book Your Free First Session')}<a class="btn ghost" href="/blog/">Read the Blog</a></div>
     </div>
   </section>
@@ -218,6 +225,7 @@ def home():
     <div class="kicker">Built for the body you have today</div>
     <div class="pills">{''.join(f'<a class="pill" href="/{e(x["slug"])}/">{e(x["nav"])}</a>' for x in PAGES if x["slug"]!="free-first-session-inbody-scan-buckhead")}</div>
   </div></section>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">{"".join(f"<span>Stronger at <b>{a}</b></span>" for a in [40,50,60,70,80]*4)}</div></div>
   <section class="tour-sec"><div class="wrap tour-grid">
     {studio_video()}
     <div><div class="kicker">Inside the studio</div>
@@ -242,6 +250,20 @@ def home():
       <div class="card"><span class="num">STEP 3</span><h3>Train &amp; progress</h3><p>Show up, get coached, and watch your strength build week over week.</p></div>
     </div>
   </div></section>
+  <section class="compare-sec"><div class="wrap">
+    <div class="sec-head"><div class="kicker">Compare</div><h2>Why choose {e(S['name'])}?</h2></div>
+    <div class="cmp-wrap"><table class="cmp">
+      <thead><tr><th></th><th class="us">Alloy Buckhead</th><th>Big-box gym</th><th>Group class</th><th>Private 1-on-1</th></tr></thead>
+      <tbody>
+        <tr><th>Certified coach every session</th><td class="us">✓</td><td>✗</td><td>Instructor</td><td>✓</td></tr>
+        <tr><th>Program built for you</th><td class="us">✓</td><td>✗</td><td>✗</td><td>✓</td></tr>
+        <tr><th>InBody scans included</th><td class="us">✓</td><td>✗</td><td>✗</td><td>Rarely</td></tr>
+        <tr><th>Crowd size</th><td class="us">Small group</td><td>Crowd</td><td>Large</td><td>Just you</td></tr>
+        <tr><th>Session length</th><td class="us">~50 min</td><td>Open</td><td>Varies</td><td>~60 min</td></tr>
+        <tr><th>Relative cost</th><td class="us">$$</td><td>$</td><td>$</td><td>$$$</td></tr>
+      </tbody></table></div>
+    <div style="margin-top:28px">{ext(book('home-compare'), 'Book Your Free First Session')}</div>
+  </div></section>
   <section><div class="wrap">
     <div class="sec-head"><div class="kicker">From the blog</div><h2>Latest from the studio.</h2>
       <p>Practical tips on strength, longevity, nutrition and staying consistent — new posts every day.</p></div>
@@ -259,9 +281,14 @@ def home():
       <p style="color:var(--muted);margin-top:16px;font-size:17px">Stop by, meet the coaches and see if {e(S['name'])} is the right fit. Spots are limited — membership is capped at 150.</p></div>
     <div class="addr"><h3>{e(S['name'])}</h3>
       <p>{e(S['street'])}<br>{e(S['city'])}, {e(S['region'])} {e(S['postal'])}</p>
-      <p style="font:800 22px Archivo;color:var(--yellow);margin-bottom:24px"><a href="tel:{e(S['phone_e164'])}" style="text-decoration:none">{e(S['phone'])}</a></p>
+      <p style="font:800 22px Archivo,Inter,sans-serif;color:var(--yellow);margin-bottom:24px"><a href="tel:{e(S['phone_e164'])}" style="text-decoration:none">{e(S['phone'])}</a></p>
       <div style="display:flex;gap:12px;flex-wrap:wrap">{ext(book('home-visit'), 'Book Online')}<a class="btn ghost" href="tel:{e(S['phone_e164'])}">Call to Book</a>{ext(S['maps_url'], 'Get Directions', 'btn ghost')}</div>
     </div>
+  </div></section>
+  <section class="closing"><div class="wrap">
+    <h2>Your first session is free.</h2>
+    <p>Private. No commitment. Goal setting, InBody scan, movement screen and a short sample workout.</p>
+    <div class="ctas">{ext(book('home-closing'), 'Book My Free First Session')}<a class="btn ghost" href="tel:{e(S['phone_e164'])}">Call {e(S['phone'])}</a></div>
   </div></section>
 </main>"""
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -442,6 +469,46 @@ def guide_page():
                 "/guide/", body)
 
 
+AREA_NOTES = {
+    "Buckhead": "Our home neighborhood. The studio is on Piedmont Road in the heart of Buckhead.",
+    "Brookhaven": "A short drive north on Peachtree or Piedmont for members in Brookhaven.",
+    "Sandy Springs": "An easy trip down GA-400 or Roswell Road for members in Sandy Springs.",
+    "Midtown": "Straight up Piedmont or Peachtree for members who live or work in Midtown.",
+    "Chastain Park": "Close by for members in the Chastain Park area.",
+    "Garden Hills": "Just around the corner from the studio.",
+    "Peachtree Hills": "Minutes from the studio, just off Peachtree Road.",
+    "Vinings": "A quick drive across I-75 for members in Vinings.",
+}
+
+
+def areas_page():
+    items = "".join(f'<div class="card"><h3>{e(a)}</h3><p>{e(AREA_NOTES[a])}</p></div>' for a in AREAS)
+    body = f"""<main>
+  <div class="blog-hero"><div class="wrap"><div class="eyebrow">Areas we serve</div><h1>Personal training near you.</h1>
+    <p>{e(S['name'])} is at {e(S['street'])}, {e(S['city'])}, {e(S['region'])} {e(S['postal'])}. Members come from across north Atlanta.</p></div></div>
+  <section><div class="wrap"><div class="grid3">{items}</div>
+    <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">{ext(book('areas'), 'Book Your Free First Session')}{ext(S['maps_url'], 'Get Directions', 'btn ghost dark')}</div>
+  </div></section>
+</main>"""
+    return page(f"Areas We Serve: Buckhead, Brookhaven, Sandy Springs & More | {S['name']}",
+                f"{S['name']} serves Buckhead, Brookhaven, Sandy Springs, Midtown, Chastain Park, Garden Hills, Peachtree Hills and Vinings.",
+                "/areas-we-serve/", body, BUSINESS)
+
+
+def privacy_page():
+    body = f"""<main><article class="post">
+  <h1>Privacy policy</h1><p class="dek">How {e(S['name'])} handles the information you share on this site.</p>
+  <h2>What we collect</h2><p>When you book a session or request a guide, we collect what you enter: usually your name, phone number and email. We also collect basic, anonymous website usage data (pages viewed, how you found us).</p>
+  <h2>How we use it</h2><p>We use your information to schedule your session, send what you requested, and follow up about training at {e(S['name'])}. We do not sell your information.</p>
+  <h2>Health information</h2><p>Health, injury and body composition details (including InBody results) are collected in person at the studio, not on this website. They are used only to coach you safely and are not shared outside our team without your permission.</p>
+  <h2>Texts and email</h2><p>If you give us your phone number or email, we may contact you about your booking or membership. Reply STOP to any text or use the unsubscribe link in any email to opt out.</p>
+  <h2>Service providers</h2><p>Bookings and forms are handled by our scheduling and CRM provider. Website analytics may be provided by Google.</p>
+  <h2>Your choices</h2><p>To see, update or delete your information, call or text <a href="tel:{e(S['phone_e164'])}">{e(S['phone'])}</a> or visit us at {e(S['street'])}, {e(S['city'])}, {e(S['region'])} {e(S['postal'])}.</p>
+  <p style="color:var(--muted);font-size:14px">Last updated {datetime.date.today().strftime('%B %-d, %Y')}.</p>
+</article></main>"""
+    return page(f"Privacy Policy | {S['name']}", f"Privacy policy for {S['name']}.", "/privacy/", body)
+
+
 def write(rel, text):
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -462,11 +529,13 @@ def main():
         if os.path.isdir(d): shutil.rmtree(d)
         write(f"{pg['slug']}/index.html", landing(pg))
     write("guide/index.html", guide_page())
+    write("areas-we-serve/index.html", areas_page())
+    write("privacy/index.html", privacy_page())
     if bundle_on(): write("strength-guides/index.html", bundle_page())
     write("404.html", page(f"Page not found | {S['name']}", S["description"], "/404.html",
           '<main><article class="post"><h1>Page not found.</h1><p>That page doesn\'t exist. <a href="/">Go home</a> or <a href="/blog/">read the blog</a>.</p></article></main>'))
     today = datetime.date.today().isoformat()
-    urls = [("/", today), ("/blog/", POSTS[0]["date"] if POSTS else today)] + [("/guide/", today)] + ([("/strength-guides/", today)] if bundle_on() else []) + [(f"/{pg['slug']}/", today) for pg in PAGES] + [(f"/blog/{p['slug']}/", p["date"]) for p in POSTS]
+    urls = [("/", today), ("/blog/", POSTS[0]["date"] if POSTS else today)] + [("/guide/", today), ("/areas-we-serve/", today), ("/privacy/", today)] + ([("/strength-guides/", today)] if bundle_on() else []) + [(f"/{pg['slug']}/", today) for pg in PAGES] + [(f"/blog/{p['slug']}/", p["date"]) for p in POSTS]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
     write("robots.txt", "".join(f"User-agent: {a}\nAllow: /\n\n" for a in ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "Bingbot", "*"]) + f"Sitemap: {BASE}/sitemap.xml\n")
