@@ -63,6 +63,7 @@ def booking_embed(campaign, heading="Book your free first session + InBody scan"
 
 
 RELATED = [
+    (("new year", "resolution", "2027", "goals you", "stick with", "motivation"), "new-year-strength-training-buckhead"),
     (("glp", "weight loss", "lose weight", "losing fat"), "keep-muscle-while-losing-weight-glp1-buckhead"),
     (("menopause",), "menopause-strength-training-buckhead"),
     (("bone",), "bone-density-osteoporosis-strength-training-buckhead"),
