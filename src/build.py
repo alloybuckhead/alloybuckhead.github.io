@@ -315,6 +315,7 @@ def home():
       <div style="display:flex;gap:12px;flex-wrap:wrap">{ext(book('home-visit'), 'Book Online')}<a class="btn ghost" href="tel:{e(S['phone_e164'])}">Call to Book</a>{ext(S['maps_url'], 'Get Directions', 'btn ghost')}</div>
     </div>
   </div></section>
+  <section class="home-book"><div class="wrap">{booking_embed('home-calendar')}</div></section>
   <section class="closing"><div class="wrap">
     <h2>Your first session is free.</h2>
     {rating("rating closing-rating")}
@@ -521,6 +522,7 @@ def areas_page():
     <p>{e(S['name'])} is at {e(S['street'])}, {e(S['city'])}, {e(S['region'])} {e(S['postal'])}. Members come from across north Atlanta.</p></div></div>
   <section><div class="wrap"><div class="grid3">{items}</div>
     <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">{ext(book('areas'), 'Book Your Free First Session')}{ext(S['maps_url'], 'Get Directions', 'btn ghost dark')}</div>
+    {booking_embed('areas')}
   </div></section>
 </main>"""
     return page(f"Areas We Serve: Buckhead, Brookhaven, Sandy Springs & More | {S['name']}",

@@ -217,3 +217,4 @@ footer .wrap{flex-wrap:wrap;gap:32px}
 .review .stars{color:#F5B301;letter-spacing:2px}
 .review blockquote{margin:0;font-size:16px;line-height:1.55}
 .review figcaption{font:700 14px Inter,sans-serif;color:var(--muted);margin-top:auto}
+.home-book{padding:56px 0}
