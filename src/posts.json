@@ -1,5 +1,75 @@
 [
   {
+    "slug": "how-to-read-your-inbody-scan",
+    "date": "2026-12-18",
+    "category": "Studio Life",
+    "title": "How to Read Your InBody Scan: A Plain-English Guide",
+    "dek": "Your body composition scan holds more useful information than your bathroom scale. Here's what the main numbers mean.",
+    "body": [
+      {
+        "p": "Every new member at Alloy Personal Training Buckhead starts with an InBody scan during their free first session. It takes about a minute: you stand on the device, hold the handles, and it sends a small, painless electrical signal through your body. The printout that follows can look like a lot of numbers at first. Here's how to make sense of the ones that matter most."
+      },
+      {
+        "h": "Why not just use a scale?"
+      },
+      {
+        "p": "A regular scale tells you one number: your total weight. It can't tell you whether that weight is muscle, fat or water. Two people can weigh exactly the same and have very different health pictures. An InBody scan estimates those pieces separately, which is far more useful when your goal is to get stronger and stay healthy as you age."
+      },
+      {
+        "h": "The key numbers"
+      },
+      {
+        "ul": [
+          "Skeletal muscle mass: The muscle you can train and build. For adults over 40, holding on to and building this is one of the most important things you can do for strength, balance and independence.",
+          "Body fat mass and percent body fat: How much of your weight is fat. Percent body fat is usually more meaningful than the pounds alone.",
+          "Total body water: Muscle holds a lot of water, so this number tends to move with muscle. Hydration can also affect it.",
+          "Visceral fat level: An estimate of fat stored around the organs. This type of fat is linked with heart and metabolic health, so it's worth watching over time.",
+          "Segmental analysis: A breakdown of muscle and fat in each arm, each leg and the trunk. It can reveal differences between your left and right sides.",
+          "Basal metabolic rate (BMR): An estimate of the calories your body uses at rest. More muscle generally means a higher BMR."
+        ]
+      },
+      {
+        "h": "What to focus on"
+      },
+      {
+        "p": "Don't get hung up on any single reading. The real value is in the trend. Over several scans, the goal for most members is to see muscle mass hold steady or rise while body fat comes down. That's a sign your training and nutrition are working, even if the scale barely moves."
+      },
+      {
+        "p": "Your coach also uses your results to set a daily protein goal, since protein is the raw material your muscles need to recover and grow."
+      },
+      {
+        "h": "How to get consistent results"
+      },
+      {
+        "p": "Body composition readings can shift with hydration, meals and recent exercise. For the most reliable comparison from one scan to the next:"
+      },
+      {
+        "ul": [
+          "Scan at about the same time of day each time, ideally in the morning.",
+          "Avoid a big meal or a lot of fluids right before.",
+          "Skip exercise just before your scan.",
+          "Use the restroom beforehand.",
+          "Wear similar, light clothing and remove shoes, socks and jewelry."
+        ]
+      },
+      {
+        "h": "Who should check first"
+      },
+      {
+        "p": "InBody scans use a very low electrical current. People with a pacemaker or other implanted electronic medical device, and those who are pregnant, should not use it. If you're unsure, check with your doctor first."
+      },
+      {
+        "h": "Make the numbers work for you"
+      },
+      {
+        "p": "Numbers are only helpful if they lead to action. Your coach will walk you through your results, connect them to your goals, and help you decide when to re-scan. Whether you're in Buckhead or elsewhere around Atlanta, your first scan is a simple way to see where you're starting."
+      },
+      {
+        "p": "Want to see your own numbers? Your free first session includes an InBody scan, a goal-setting conversation, a movement screen and a short sample workout."
+      }
+    ]
+  },
+  {
     "slug": "vitamin-d-winter-strength-bones",
     "date": "2026-12-17",
     "category": "Nutrition",
